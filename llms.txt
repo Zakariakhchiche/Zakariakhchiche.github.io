@@ -119,6 +119,7 @@ Page complète (39) : https://zakariakhchiche.github.io/certifications/
 - [Mettre un agent IA en production : ma checklist en 8 points](https://www.youtube.com/watch?v=VvG7PgeKXl4) (vidéo, 1 min 28)
 - [AI Act article 4 : ce qui a changé en juillet 2026 pour la formation IA](https://www.youtube.com/watch?v=w66PxhafOag) (vidéo, 1 min 08)
 - [Copilot Studio ou Azure AI Foundry : lequel choisir pour vos agents IA ?](https://www.youtube.com/watch?v=yovxD-VauqU) (vidéo, 1 min 03)
+- [Les bugs silencieux des agents IA : ce que des audits open source ont révélé](https://www.youtube.com/watch?v=Honnhed3Kek) (podcast, épisode 5, 14 min, voix de synthèse)
 - Chaîne YouTube : https://www.youtube.com/@zakariakhchiche
 
 ## Questions fréquentes
