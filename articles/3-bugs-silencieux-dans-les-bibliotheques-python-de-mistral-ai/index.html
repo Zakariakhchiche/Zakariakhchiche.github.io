@@ -41,6 +41,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 <article>
 <p>Un schéma d'outil qui à l'air juste. Un validateur qui répond « valide ». Une sortie structurée qui se parse. À chaque fois, le code tourne sans erreur, et le résultat est quand même faux.</p>
 <p>J'ai audité les deux bibliothèques Python au cœur de la stack de Mistral AI et j'y ai trouvé trois bugs de ce type. Les trois sont reproduits, corrigés avec des tests de non-régression et proposés en amont.</p>
+<p><strong>Mise à jour du 22 décembre 2026 :</strong> Mistral AI a corrigé les bugs 1 et 2 dans la version 3.8.0 du SDK. Pour le bug 3, les mainteneurs ont choisi de garder le comportement actuel (un retour à la ligne final reste accepté) : ma pull request #354 est donc fermée.</p>
 <h2>Contexte : les deux bibliothèques</h2>
 <ul><li><a href="https://github.com/mistralai/mistral-common">mistral-common</a> valide les requêtes de chat et les transformations en tokens. vLLM et Hugging Face Transformers s'appuient dessus pour servir les modèles Mistral.</li>
 <li><a href="https://github.com/mistralai/client-python">client-python</a> est le SDK officiel <code>mistralai</code>. Son module <code>extra</code>transforme des fonctions Python en outils et des modèles Pydantic en sorties structurées.</li>
@@ -64,7 +65,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 <h2>Bug 3 : un retour à la ligne passe le validateur</h2>
 <p>mistral-common vérifie que les noms de fonction respectent <code>^[a-zA-Z0-9_-]{1,64}$</code>et que les identifiants d'appel d'outil font 9 caractères alphanumériques. La vérification utilise <code>re.match</code>, et en Python <code>$</code>accepte aussi une <code>\n</code>finale.</p>
 <p>Résultat : <code>"get_weather\n"</code>et <code>"abcDEF123\n"</code>(10 caractères) sont acceptés, et le nom invalide se retrouve dans le prompt tokenisé. Le correctif tient en un mot par appel : <code>fullmatch</code>au lieu de <code>match</code>.</p>
-<p>Corrigé dans la <a href="https://github.com/mistralai/mistral-common/pull/354">pull request #354</a> ( <a href="https://github.com/mistralai/mistral-common/issues/353">issue #353</a> ).</p>
+<p>Correctif proposé dans la <a href="https://github.com/mistralai/mistral-common/pull/354">pull request #354</a> ( <a href="https://github.com/mistralai/mistral-common/issues/353">issue #353</a> ).</p>
 <h2>Ce que ça change pour une équipe qui industrialise des agents</h2>
 <ol><li><strong>Vérifiez ce qui est envoyé, pas seulement ce qui est écrit.</strong> Affichez au moins une fois le schéma que votre SDK envoie réellement au modèle. Les bugs 1 et 2 sont invisibles dans le code Python.</li>
 <li><strong>Le mode strict augmente l’enjeu.</strong> Un schéma faux en mode strict n'est pas ignoré : le modèle doit le respecter.</li>
